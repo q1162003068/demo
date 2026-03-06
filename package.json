@@ -1,0 +1,18 @@
+{
+  "name": "demo-distributed-template",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start:gateway": "npm run start -w @demo/api-gateway",
+    "start:user": "npm run start -w @demo/user-service",
+    "start:order": "npm run start -w @demo/order-service",
+    "start:inventory": "npm run start -w @demo/inventory-service",
+    "start:all": "node ./scripts/start-all.js",
+    "healthcheck": "node ./scripts/healthcheck.js"
+  }
+}

@@ -1,0 +1,41 @@
+services:
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["npm", "run", "start", "-w", "@demo/api-gateway"]
+    environment:
+      PORT: 3000
+      USER_SERVICE_URL: http://user-service:3001
+      ORDER_SERVICE_URL: http://order-service:3002
+      INVENTORY_SERVICE_URL: http://inventory-service:3003
+    ports:
+      - "3000:3000"
+    depends_on:
+      - user-service
+      - order-service
+      - inventory-service
+
+  user-service:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["npm", "run", "start", "-w", "@demo/user-service"]
+    environment:
+      PORT: 3001
+
+  order-service:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["npm", "run", "start", "-w", "@demo/order-service"]
+    environment:
+      PORT: 3002
+
+  inventory-service:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    command: ["npm", "run", "start", "-w", "@demo/inventory-service"]
+    environment:
+      PORT: 3003
